@@ -531,17 +531,22 @@ class AdminResultController extends Controller
             $semester = intval($request->ProcessingSemester);
             if(isset($columns[$semester])){
 
+                $path = storage_path('app/data/GPA/Upload');
+                if (!is_dir($path) && !@mkdir($path, 0775, true) && !is_dir($path)) {
+                    \Log::warning('Unable to create the GPA upload archive directory.', ['path' => $path]);
+                }
+
                 DB::table('temp_gpa_upload')->truncate();
                 
-                $path = storage_path() . '/data/GPA/Upload/';
                 $file = $request->file('list');        
                 $file_name = str_replace(' ', '-', strtolower($file->getClientOriginalName()));
                 
                 // Import from the temporary upload file first
                 Excel::import(new GPAImport(), $file);
                 
-                // Move the file to storage
-                $file->move($path, $file_name);
+                if (!is_writable($path) || !@copy($file->getPathname(), $path . DIRECTORY_SEPARATOR . $file_name)) {
+                    \Log::warning('Unable to archive the uploaded GPA file.', ['path' => $path, 'file' => $file_name]);
+                }
 
                 $sql = 'UPDATE temp_gpa_upload x INNER JOIN student_personal_details y ON x.registration_no= y.registration_no SET x.student_id = y.id';
                 DB::update($sql);

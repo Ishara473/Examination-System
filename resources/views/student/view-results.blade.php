@@ -22,6 +22,13 @@
                     </div>                
                     <div id="collapse_{{$semester}}" class="collapse" aria-labelledby="heading_{{$semester}}" data-parent="#accordion">
                         <div class="card-body pb-0">
+                            <p class="mb-2"><strong>Semester GPA:</strong>
+                                @if(isset($gpas[$semester]))
+                                    {{ number_format((float) $gpas[$semester], 2) }}
+                                @else
+                                    Not available
+                                @endif
+                            </p>
                             <table style="width:100%" class="table mb-0">
                                 <thead>
                                     <tr>

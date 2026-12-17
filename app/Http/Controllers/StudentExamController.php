@@ -319,7 +319,13 @@ class StudentExamController extends Controller
             if(empty($results[$i]))unset($results[$i]);
         }
 
-        return view('student.view-results',['student'=>$student,'results'=>$results]);
+        $academicDetails = $student->AcademicDetail;
+        $gpas = [];
+        for($semester=1;$semester<=8;$semester++){
+            $gpas[$semester] = $academicDetails ? $academicDetails->{'s'.$semester.'_gpa'} : null;
+        }
+
+        return view('student.view-results',['student'=>$student,'results'=>$results,'gpas'=>$gpas]);
 
     }
 
