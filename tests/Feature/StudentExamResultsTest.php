@@ -201,6 +201,49 @@ class StudentExamResultsTest extends TestCase
     }
 
     /**
+     * Test that each semester displays its corresponding GPA
+     */
+    public function test_semester_gpas_are_displayed_with_results()
+    {
+        Config::set('settings.std_show_results', 1);
+
+        $this->academicDetails->s1_gpa = 3.75;
+        $this->academicDetails->s2_gpa = 3.25;
+        $this->academicDetails->save();
+
+        foreach ([1, 2] as $semester) {
+            $subject = CourseSubject::create([
+                'code' => 'CS10' . $semester,
+                'name' => 'Semester ' . $semester . ' Subject',
+                'semester' => $semester,
+                'credits' => 3,
+                'regulation_id' => 1,
+                'status' => 1,
+                'type' => 'C',
+            ]);
+
+            StudentExamResult::create([
+                'student_id' => $this->student->id,
+                'year' => 2024,
+                'course_subject_id' => $subject->id,
+                'marks' => 85,
+                'result' => 'A',
+                'status' => 1,
+            ]);
+        }
+
+        $response = $this->actingAs($this->student, 'student')
+                         ->get('/student/view-results');
+
+        $response->assertStatus(200);
+        $response->assertSee('Semester GPA:');
+        $response->assertSee('3.75');
+        $response->assertSee('3.25');
+        $this->assertSame('3.75', (string) $response->viewData('gpas')[1]);
+        $this->assertSame('3.25', (string) $response->viewData('gpas')[2]);
+    }
+
+    /**
      * Test that student with no results sees empty results
      */
     public function test_student_with_no_results_sees_empty_array()
