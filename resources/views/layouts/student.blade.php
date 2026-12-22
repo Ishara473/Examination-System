@@ -81,7 +81,7 @@
                   @endif --}}
 
                   <?php $maxSemester = Auth::user()->AcademicDetail->current_study_year*2; ?>
-                  @if(settings('enable_semester_reg')==1 && settings('sp_select_semster') <= $maxSemester && settings('sem_reg_min_semester') <= $maxSemester)
+                  @if(settings('enable_semester_reg')==1 && settings('sem_reg_min_semester') <= $maxSemester)
                   <a class="btn btn-block btn-danger text-left" href="{{url('/student/semester-registration')}}"><i class="fa fa-calendar-alt"></i> Semester Registration</a>
                   @endif
                   @if(settings('sp_selection_enable')==1 && settings('sp_select_semster') <= (Auth::user()->AcademicDetail->current_study_year*2) && Auth::user()->AcademicDetail->specialization_id == 0)
