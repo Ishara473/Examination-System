@@ -50,20 +50,58 @@ class StudentRegistrationController extends Controller
         return view('student.annual-registration',['student'=>$student]);
     }
 
+    /**
+     * Resolve the active semester registration schedule for a student.
+     */
+    private function resolveAvailableSemesterSchedule($accDetails)
+    {
+        if (!$accDetails) {
+            return null;
+        }
+
+        $stdMaxSem = ((int) $accDetails->current_study_year) * 2;
+        $minSemester = (int) settings('sem_reg_min_semester');
+        $spSemester = (int) settings('sp_select_semster');
+
+        if (settings('enable_semester_reg') != 1 || $minSemester > $stdMaxSem) {
+            return null;
+        }
+
+        // Students at or past the specialization semester who have not been assigned
+        // a specialization yet can only register for the preceding non-specialization semester.
+        if ($stdMaxSem >= $spSemester && (int) $accDetails->specialization_id === 0) {
+            $codes = ($stdMaxSem - 1 >= $minSemester) ? ['SM' . ($stdMaxSem - 1) . 'Reg'] : [];
+        } else {
+            $codes = ['SM' . $stdMaxSem . 'Reg'];
+            if ($stdMaxSem - 1 >= $minSemester) {
+                $codes[] = 'SM' . ($stdMaxSem - 1) . 'Reg';
+            }
+        }
+
+        if (empty($codes)) {
+            return null;
+        }
+
+        $date = Carbon::now()->format('Y-m-d');
+        return CourseSchedule::whereIn('code', $codes)
+            ->where('start_date', '<=', $date)
+            ->where('end_date', '>=', $date)
+            ->where('is_enabled', '=', '1')
+            ->orderByRaw('CAST(raw_code AS UNSIGNED) DESC')
+            ->select('raw_code')
+            ->first();
+    }
+
     public function semester_registration(Request $request)
     {
         $student = Auth::user();
         $accDetails = $student->AcademicDetail()->first(); 
 
-        $studyYear =$accDetails->current_study_year;
-        $stdMaxSem = $studyYear*2;
+        $stdMaxSem = $accDetails ? ((int) $accDetails->current_study_year) * 2 : 0;
 
-        if(settings('enable_semester_reg')==1 && settings('sp_select_semster') <= $stdMaxSem){
+        if(settings('enable_semester_reg')==1 && $accDetails && settings('sem_reg_min_semester') <= $stdMaxSem){
 
-            $codes = [0=>'SM'.$stdMaxSem.'Reg'];
-            if($stdMaxSem-1 >= settings('sp_select_semster') ) $codes[1] = 'SM'.($stdMaxSem-1).'Reg';
-            $date = Carbon::now()->format('Y-m-d');
-            $availSemesters = CourseSchedule::whereIn('code',$codes)->where('start_date','<=',$date)->where('end_date','>=',$date)->where('is_enabled','=','1')->select('raw_code')->first();    
+            $availSemesters = $this->resolveAvailableSemesterSchedule($accDetails);
             
             $compulsory = $optional =[];
             if($availSemesters){
@@ -133,14 +171,10 @@ class StudentRegistrationController extends Controller
         $student = Auth::user();
         $accDetails = $student->AcademicDetail()->first(); 
 
-        $studyYear =$accDetails->current_study_year;
-        $stdMaxSem = $studyYear*2;
+        $stdMaxSem = $accDetails ? ((int) $accDetails->current_study_year) * 2 : 0;
 
-        if(settings('enable_semester_reg')==1 && settings('sp_select_semster') <= $stdMaxSem){
-            $codes = [0=>'SM'.$stdMaxSem.'Reg'];
-            if($stdMaxSem-1 >= settings('sp_select_semster') ) $codes[1] = 'SM'.($stdMaxSem-1).'Reg';
-            $date = Carbon::now()->format('Y-m-d');
-            $availSemesters = CourseSchedule::whereIn('code',$codes)->where('start_date','<=',$date)->where('end_date','>=',$date)->where('is_enabled','=','1')->select('raw_code')->first();
+        if(settings('enable_semester_reg')==1 && $accDetails && settings('sem_reg_min_semester') <= $stdMaxSem){
+            $availSemesters = $this->resolveAvailableSemesterSchedule($accDetails);
 
 
             if($availSemesters){
