@@ -257,7 +257,7 @@ class StudentRegistrationController extends Controller
         $appoved_specialization = SpecializationRequest::where('student_id','=',$student->id)->where('status','=','1')->get();
         $newSpecialization = $request->specialization;
 
-        if(empty($appoved_specialization) && !empty($newSpecialization)){
+        if($appoved_specialization->isEmpty() && !empty($newSpecialization)){
             $specializations = $student->specializationRequests()->get();
            
             $newSpTempFlipped = array_flip($newSpecialization);
