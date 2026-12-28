@@ -160,13 +160,16 @@ class AdminExamController extends Controller
 
             $subjects = StudentExam::join('student_exam_subjects','student_exam.id','=','student_exam_subjects.student_exam_id')
                                 ->where('student_exam.year','=',$this->year)
-                                ->where('student_exam.semester','=',$request->semester)
+                                ->where('student_exam.semester','=',$semester)
+                                ->whereIn('student_exam.student_id', array_keys($data))
                                 ->where('student_exam_subjects.registered','=','1')
                                 ->select('student_exam.student_id','student_exam_subjects.subject_id as id','student_exam_subjects.status')
                                 ->get();
 
             foreach($subjects as $subject){
-                $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
+                if (isset($data[$subject->student_id])) {
+                    $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
+                }
             };
 
             unset($subjects);
