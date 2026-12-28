@@ -72,6 +72,7 @@ class AdminExamController extends Controller
             $subjectAppliedApps = StudentExam::join('student_exam_subjects','student_exam.id','=','student_exam_subjects.student_exam_id')
                                     ->where('student_exam.year','=',$this->year)
                                     ->where('student_exam.semester','=',$request->semester)
+                                    ->where('student_exam_subjects.registered','=','1')
                                     ->groupBy('student_exam_subjects.student_exam_id')
                                     ->orderBy('student_exam_subjects.student_exam_id')
                                     ->pluck('student_exam_subjects.student_exam_id')
@@ -152,7 +153,9 @@ class AdminExamController extends Controller
                             );
             if(!empty($search))$q->where('student_personal_details.registration_no','like',$search.'%')->orWhere('student_personal_details.id_no','like',$search.'%');
             $students = $q->get();
-            if(empty($students) || $students->isEmpty()) return ;
+            if(empty($students) || $students->isEmpty()) {
+                return redirect()->back()->with('error', 'No registered exam applications found for the selected semester/search criteria.');
+            }
 
             foreach($students as $std){
                 $data[$std->id] = ['name'=>$std->name,'full_name'=>$std->full_name,'regno'=>$std->registration_no,'indexno'=>$std->index_no,'idno'=>$std->id_no,'subjects'=>[]];
