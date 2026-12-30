@@ -200,6 +200,9 @@ class AdminExamController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
+        ini_set('max_execution_time', 600);
+        ini_set('memory_limit', '-1');
+
         $data = [];
        
         $search = preg_replace('/[^a-zA-Z0-9\/]/i', '',trim($request->search));
@@ -245,7 +248,12 @@ class AdminExamController extends Controller
                                 'master_degree_programs.short_name as program',
                                 DB::raw('CONCAT(initials," ",name_marking) AS name')
                             );
-            if(!empty($search))$q->where('student_personal_details.registration_no','like',$search.'%')->orWhere('student_personal_details.id_no','like',$search.'%');
+            if(!empty($search)){
+                $q->where(function($query) use ($search){
+                    $query->where('student_personal_details.registration_no','like',$search.'%')
+                          ->orWhere('student_personal_details.id_no','like',$search.'%');
+                });
+            }
             $students = $q->get();
             if(empty($students) || $students->isEmpty()) {
                 return redirect()->back()->with('error', 'No admission records found for the selected semester/search criteria.');
@@ -254,11 +262,12 @@ class AdminExamController extends Controller
             foreach($students as $std){
                 $data[$std->id] = ['name'=>$std->name,'full_name'=>$std->full_name,'regno'=>$std->registration_no,'indexno'=>$std->index_no,'idno'=>$std->id_no,'program'=>$std->program,'subjects'=>[]];
             }
+            $selectedStudentIds = array_keys($data);
 
             $subjects = StudentExam::join('student_exam_subjects','student_exam.id','=','student_exam_subjects.student_exam_id')
                                 ->where('student_exam.year','=',$this->year)
                                 ->whereIn('student_exam.semester',$activeSemesters)
-                                ->whereIn('student_exam.student_id',$appliedStudents)
+                                ->whereIn('student_exam.student_id',$selectedStudentIds)
                                 ->where('student_exam_subjects.registered','=','1')
                                 ->where('student_exam_subjects.is_repeat','=','1')
                                 ->where('student_exam_subjects.status','=','1')
@@ -266,8 +275,10 @@ class AdminExamController extends Controller
                                 ->get();
 
             foreach($subjects as $subject){
-                $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
-            };
+                if(isset($data[$subject->student_id])){
+                    $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
+                }
+            }
 
             unset($subjects);
             $subjects = [];
@@ -284,7 +295,8 @@ class AdminExamController extends Controller
                 DB::raw('DATE_FORMAT(end_date, "%b") as end_month'),
                 DB::raw('YEAR(end_date) as end_year'))->first();
 
-            $exam = ['semester'=>$semester,'acc_year'=>$this->year,'year'=>$year[$semester],'period' => $examSchedule->start_month.(($examSchedule->start_month != $examSchedule->end_month)?'. / '.$examSchedule->end_month.'.':'').' '.$examSchedule->end_year];
+            $period = $examSchedule ? $examSchedule->start_month.(($examSchedule->start_month != $examSchedule->end_month)?'. / '.$examSchedule->end_month.'.':'').' '.$examSchedule->end_year : '';
+            $exam = ['semester'=>$semester,'acc_year'=>$this->year,'year'=>$year[$semester],'period' => $period];
 
             SystemLog::create(['ip'=>$request->ip(),'user_id'=>Auth::user()->id,'module'=>'Exam','description'=>'Repeat Exam Admission were generated for semester '.$semester]);
             $pdf = PDF::loadView('admin.exam.pdf.application',['data'=>$data,'exam'=>$exam,'subjects'=>$subjects,'type'=>'R'] );                      
@@ -317,7 +329,12 @@ class AdminExamController extends Controller
                                 DB::raw('CONCAT(initials," ",name_marking) AS name'),
                                 'master_degree_programs.short_name as program'
                             );
-            if(!empty($search))$q->where('student_personal_details.registration_no','like',$search.'%')->orWhere('student_personal_details.id_no','like',$search.'%');
+            if(!empty($search)){
+                $q->where(function($query) use ($search){
+                    $query->where('student_personal_details.registration_no','like',$search.'%')
+                          ->orWhere('student_personal_details.id_no','like',$search.'%');
+                });
+            }
             $students = $q->get();
             if(empty($students) || $students->isEmpty()) {
                 return redirect()->back()->with('error', 'No admission records found for the selected semester/search criteria.');
@@ -326,10 +343,12 @@ class AdminExamController extends Controller
             foreach($students as $std){
                 $data[$std->id] = ['name'=>$std->name,'full_name'=>$std->full_name,'regno'=>$std->registration_no,'indexno'=>$std->index_no,'idno'=>$std->id_no,'program'=>$std->program,'subjects'=>[]];
             }
+            $selectedStudentIds = array_keys($data);
 
             $subjects = StudentExam::join('student_exam_subjects','student_exam.id','=','student_exam_subjects.student_exam_id')
                                 ->where('student_exam.year','=',$this->year)
-                                ->where('student_exam.semester','=',$request->semester)
+                                ->where('student_exam.semester','=',$semester)
+                                ->whereIn('student_exam.student_id',$selectedStudentIds)
                                 ->where('student_exam_subjects.registered','=','1')
                                 ->where('student_exam_subjects.is_repeat','=','0')
                                 ->where('student_exam_subjects.status','=','1')
@@ -337,8 +356,10 @@ class AdminExamController extends Controller
                                 ->get();
 
             foreach($subjects as $subject){
-                $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
-            };
+                if(isset($data[$subject->student_id])){
+                    $data[$subject->student_id]['subjects'][$subject->id] = $subject->status;
+                }
+            }
 
             unset($subjects);
             $subjects = [];
@@ -354,7 +375,8 @@ class AdminExamController extends Controller
                     DB::raw('DATE_FORMAT(end_date, "%b") as end_month'),
                     DB::raw('YEAR(end_date) as end_year'))->first();
 
-            $exam = ['semester'=>$semester,'acc_year'=>$this->year,'year'=>$year[$semester],'period' => $examSchedule->start_month.(($examSchedule->start_month != $examSchedule->end_month)?'. / '.$examSchedule->end_month.'.':'').' '.$examSchedule->end_year];
+            $period = $examSchedule ? $examSchedule->start_month.(($examSchedule->start_month != $examSchedule->end_month)?'. / '.$examSchedule->end_month.'.':'').' '.$examSchedule->end_year : '';
+            $exam = ['semester'=>$semester,'acc_year'=>$this->year,'year'=>$year[$semester],'period' => $period];
 
             SystemLog::create(['ip'=>$request->ip(),'user_id'=>Auth::user()->id,'module'=>'Exam','description'=>'Proper Exam Admission were generated for semester '.$semester]);
             $pdf = PDF::loadView('admin.exam.pdf.application',['data'=>$data,'exam'=>$exam,'subjects'=>$subjects,'type'=>'P'] );                      
