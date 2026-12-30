@@ -47,9 +47,11 @@
                 <tr><th>Course Code</th><th>Course Title</th></tr>
                 @foreach ($student['subjects'] as $key=>$status)
                     {{-- @if($status == 1) --}}
+                    @if(isset($subjects[$key]))
                     <tr>
                         <td>{{$subjects[$key]['code']}}</td><td>{{$subjects[$key]['name']}}</td>
                     </tr>
+                    @endif
                     {{-- @endif --}}
                 @endforeach
             </table>
