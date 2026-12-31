@@ -1,101 +1,268 @@
 <!DOCTYPE HTML>
-<html lang='en'>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <style>
-         @page { margin:2px 10px;}
-        table{width: 100%}
-        td{padding:3px}
-        .tar{text-align:right}
-        .tac{text-align:center}
-        .box{ border:1px solid #444;padding:4px 6px}
-        .bordered, .bordered td,.bordered th{ border: 1px solid #444; border-collapse: collapse}
-        .no-break {page-break-inside: avoid;}
-        .round-border{border-radius: 10px; border:1px solid;}
+        @page {
+            margin: 22px 30px;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #111;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .tar { text-align: right; }
+        .tac { text-align: center; }
+        .no-break { page-break-inside: avoid; }
+        .header-table td {
+            padding: 0;
+            vertical-align: middle;
+        }
+        .uni-title {
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+        .doc-title {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: bold;
+            margin: 8px 0 6px 0;
+        }
+        .candidate-table td {
+            padding: 2px 0 4px 0;
+            font-size: 11px;
+        }
+        .blue-divider {
+            border-bottom: 2px solid #2b6cb0;
+            margin-bottom: 10px;
+        }
+        .section-heading {
+            font-size: 11px;
+            font-weight: bold;
+            margin: 0 0 4px 0;
+        }
+        .instructions-list {
+            margin: 0 0 10px 18px;
+            padding: 0;
+            line-height: 1.4;
+        }
+        .instructions-list li {
+            margin-bottom: 2px;
+        }
+        .bordered, .bordered th, .bordered td {
+            border: 1px solid #222;
+        }
+        .courses-table th, .courses-table td {
+            padding: 4px 6px;
+            font-size: 10.5px;
+            text-align: left;
+        }
+        .courses-table th {
+            font-weight: bold;
+        }
+        .issue-table {
+            margin: 12px 0 10px 0;
+        }
+        .issue-table td {
+            padding: 2px 0;
+            vertical-align: bottom;
+        }
+        .dotted-line {
+            display: inline-block;
+            border-bottom: 1px dotted #333;
+            height: 11px;
+            vertical-align: bottom;
+        }
+        .attestation-box {
+            border: 1.5px solid #4a86c8;
+            border-radius: 16px;
+            padding: 10px 16px;
+            margin-top: 6px;
+        }
+        .attestation-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 11.5px;
+            margin: 0 0 6px 0;
+        }
+        .attestation-line {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .attendance-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+        .attendance-meta td {
+            padding: 2px 0 6px 0;
+            font-size: 11px;
+        }
+        .attendance-note {
+            margin: 0 0 8px 0;
+            line-height: 1.35;
+            font-size: 10.5px;
+        }
+        .attendance-table th {
+            padding: 4px 4px;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .attendance-table td {
+            padding: 3px 4px;
+            font-size: 10px;
+            height: 17px;
+        }
     </style>
 </head>
-    <body style="margin:0">
-        @foreach($data as $student)
-        <p style="width:100%;text-align:center">
-            <img src="{{public_path('images/logo.png')}}" height="100px"><br/>
-            FACULTY OF AGRICULTURE<br/>
-            RAJARATA UNIVERSITY OF SRI LANKA<br/>
-            {{$student['program']}} Degree<br/>
-            @if($type=='P')Year <span class="box">{{$exam['year']}}</span> @endif Semester <span class="box">{{$exam['semester']}}</span> Examinations – {{$exam['period']}}<br/>
-            Admission Card<br/>
-        </p>
+<body>
+    @foreach($data as $student)
+        @if(!$loop->first)
+            <div style="page-break-before: always;"></div>
+        @endif
 
-        <table style="width:100%;border:0px;">
-        <tr>
-            <td>Name of Candidate: {{$student['full_name']}}</td>
-            <td class="tar">Index Number : <span class="box">{{$student['indexno']}}</span></td>
-        </tr>
-        </table>
-        <hr/>
-        Instructions:
-        <ul>
-        <li>Candidates should be in the outside of the Examination hall at least 15 minutes before the</li>
-        commencement of Examination
-        <li>No candidate is allowed to enter the examination hall without the Admission Card and Student Record
-        book/ Student Identity Card.</li>
-        <li>Any unauthorized materials will not be allowed.</li>
-        <li>All signatures must be legibly signed in blue or black ink.</li>
-            <li>Those who do not follow the instructions will not be eligible to sit the examination.</li>
-        </ul>
-        Applied Courses:
-        <div style="margin:auto;width:70%">
-            <table style="text-align:left" class="bordered">
-                <tr><th>Course Code</th><th>Course Title</th></tr>
-                @foreach ($student['subjects'] as $key=>$status)
-                    {{-- @if($status == 1) --}}
-                    @if(isset($subjects[$key]))
-                    <tr>
-                        <td>{{$subjects[$key]['code']}}</td><td>{{$subjects[$key]['name']}}</td>
-                    </tr>
-                    @endif
-                    {{-- @endif --}}
-                @endforeach
-            </table>
-        </div>
-        Special Note:
-        <ul>
-            <li>If any one of the above course is not eligible, it will be displayed on the Departmental Notice Boards.</li>
-            <li>Please note that this is your responsibility to check with the relevant Department / Units before
-                preparation of the Examination.</li>
-        </ul>
-
-        <table style="border-bottom:1px dashed #444">
+        {{-- Page 1: Examination Admission Card --}}
+        <table class="header-table">
             <tr>
-                <td>Date: </td>
-                <td class="tar">Assistant Registrar </td>
+                <td style="width: 78px;">
+                    <img src="{{public_path('images/logo.png')}}" style="height: 64px;">
+                </td>
+                <td class="uni-title" style="padding-left: 8px;">
+                    RAJARATA UNIVERSITY OF SRI LANKA<br/>
+                    FACULTY OF AGRICULTURE<br/>
+                    Bachelor of Science Honours in Agriculture Degree Programme<br/>
+                    @if($type=='P')Year {{$exam['year']}} @endif Semester {{$exam['semester']}} Examination &ndash; {{$exam['period']}}
+                </td>
             </tr>
         </table>
-        <div class=" no-break">
-            <p class="tac">ATTESTATION</p>
-            <p>The candidate should sign this part in the presence of his or her Mentor</p>
-            
-                <table class="round-border">
-                    <tr><td colspan="2">Candidate’s Full Name: </td></tr>
-                    <tr><td colspan="2">Candidate’s Signature:</td></tr>
-                    <tr><td colspan="2">I certify that the applicant whose signature appears above is well known to me.</td></tr>
-                    <tr><td>Signature of the Mentor:</td><td>Date:</td></tr>
-                    <tr><td colspan="2">Name of the Mentor:</td></tr>
-                    <tr><td>Designation:</td><td>Official Seal:</td></tr>
-                    <tr><td colspan="2">Address:</td></tr>
 
-                </table>
-        </div>
-        <p style="page-break-before: always"> </p>
-        <p class="tar">Index No: {{$student['indexno']}}</p>
-        <p>Important:<br/>
-            All applicants should return this admission card to the Supervisor / Invigilator after completing each examination.
-        </p>
-        <table class="bordered">
-            <thead><tr><th width="10%">S.No</th><th width="10%">Date</th><th width="10%">Course Code</th><th width="40%">Course Title</th><th width="10%">Candidate’s Signature</th><th width="10%">Invigilator's Signature</th></tr></thead>
-            @for($i=1;$i<30;$i++)
-                <tr><td class="tac">{{$i}}</td><td></td><td></td><td></td><td></td><td></td></tr>
-            @endfor
+        <div class="doc-title">EXAMINATION ADMISSION CARD</div>
+
+        <table class="candidate-table">
+            <tr>
+                <td>Name of Candidate: {{$student['full_name']}}</td>
+                <td class="tar">Index Number: {{$student['indexno']}}</td>
+            </tr>
         </table>
-        <p style="page-break-before: always"> </p>
-        @endforeach
-    </body>
+        <div class="blue-divider"></div>
+
+        <div class="section-heading">INSTRUCTIONS TO CANDIDATES</div>
+        <ol class="instructions-list">
+            <li>Report outside the examination hall at least 15 minutes before the commencement of each examination.</li>
+            <li>Present this admission card together with the Student Record Book or Student Identity Card to gain admission to the examination hall.</li>
+            <li>Do not bring unauthorized materials or electronic devices into the examination hall.</li>
+            <li>All signatures shall be made in blue or black ink.</li>
+            <li>Comply with the instructions of the Supervisor and Invigilators. Failure to comply may result in action in accordance with University examination regulations.</li>
+        </ol>
+
+        <div class="section-heading">COURSES REGISTERED FOR EXAMINATION</div>
+        <table class="bordered courses-table">
+            <thead>
+                <tr>
+                    <th style="width: 16%;">Course Code</th>
+                    <th style="width: 66%;">Course Title</th>
+                    <th style="width: 18%;">Eligibility</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($student['subjects'] as $key => $status)
+                    @if(isset($subjects[$key]))
+                    <tr>
+                        <td>{{$subjects[$key]['code']}}</td>
+                        <td>{{$subjects[$key]['name']}}</td>
+                        <td>{{$status == 1 ? 'Eligible' : 'Not Eligible'}}</td>
+                    </tr>
+                    @endif
+                @endforeach
+            </tbody>
+        </table>
+
+        <table class="issue-table">
+            <tr>
+                <td style="width: 55%;">
+                    Date of Issue: <span class="dotted-line" style="width: 140px;"></span>
+                </td>
+                <td class="tar" style="width: 45%;">
+                    Assistant Registrar:
+                    <img src="{{public_path('images/ar_signature.png')}}" style="height: 28px; vertical-align: middle; margin-left: 6px;">
+                </td>
+            </tr>
+        </table>
+
+        <div class="attestation-box no-break">
+            <div class="attestation-title">ATTESTATION</div>
+            <div class="attestation-line">The candidate shall sign below in the presence of his or her mentor.</div>
+            <div class="attestation-line">
+                Candidate&rsquo;s Full Name: <span class="dotted-line" style="width: 495px;"></span>
+            </div>
+            <div class="attestation-line">
+                Candidate&rsquo;s Signature: <span class="dotted-line" style="width: 210px;"></span>
+                &nbsp;&nbsp;&nbsp;Date: <span class="dotted-line" style="width: 195px;"></span>
+            </div>
+            <div class="attestation-line">
+                I certify that the candidate whose signature appears above is personally known to me and has signed in my presence.
+            </div>
+            <div class="attestation-line">
+                Mentor&rsquo;s Name: <span class="dotted-line" style="width: 340px;"></span>
+            </div>
+            <div class="attestation-line">
+                Designation: <span class="dotted-line" style="width: 355px;"></span>
+            </div>
+            <div class="attestation-line" style="margin-bottom: 2px;">
+                Mentor&rsquo;s Signature: <span class="dotted-line" style="width: 140px;"></span>
+                &nbsp;&nbsp;Date: <span class="dotted-line" style="width: 105px;"></span>
+                &nbsp;&nbsp;Official Seal:
+            </div>
+        </div>
+
+        {{-- Page 2: Examination Attendance Record --}}
+        <div style="page-break-before: always;"></div>
+
+        <div class="attendance-title">EXAMINATION ATTENDANCE RECORD</div>
+
+        <table class="attendance-meta">
+            <tr>
+                <td>Index Number: {{$student['indexno']}}</td>
+                <td class="tar">@if($type=='P')Year: {{$exam['year']}} @endif Semester: {{$exam['semester']}} Examination &ndash; {{$exam['period']}}</td>
+            </tr>
+        </table>
+
+        <div class="attendance-note">
+            Present this card to the Supervisor or Invigilator at each examination for verification and endorsement. Retain the card for subsequent examinations unless otherwise directed by the Supervisor.
+        </div>
+
+        <table class="bordered attendance-table">
+            <thead>
+                <tr>
+                    <th style="width: 6%;">No.</th>
+                    <th style="width: 12%;">Date</th>
+                    <th style="width: 12%;">Course<br/>Code</th>
+                    <th style="width: 40%;">Course Title</th>
+                    <th style="width: 15%;">Candidate&rsquo;s<br/>Signature</th>
+                    <th style="width: 15%;">Invigilator&rsquo;s<br/>Signature</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for($i = 1; $i < 30; $i++)
+                    <tr>
+                        <td class="tac">{{$i}}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endfor
+            </tbody>
+        </table>
+    @endforeach
+</body>
 </html>

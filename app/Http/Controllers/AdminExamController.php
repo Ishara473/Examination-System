@@ -229,7 +229,6 @@ class AdminExamController extends Controller
                                     ->whereIn('student_exam.semester',$activeSemesters)
                                     ->where('student_exam_subjects.registered','=','1')
                                     ->where('student_exam_subjects.is_repeat','=','1')
-                                    ->where('student_exam_subjects.status','=','1')
                                     ->groupBy('student_exam.student_id')
                                     ->orderBy('student_exam.student_id')
                                     ->pluck('student_exam.student_id')
@@ -270,7 +269,6 @@ class AdminExamController extends Controller
                                 ->whereIn('student_exam.student_id',$selectedStudentIds)
                                 ->where('student_exam_subjects.registered','=','1')
                                 ->where('student_exam_subjects.is_repeat','=','1')
-                                ->where('student_exam_subjects.status','=','1')
                                 ->select('student_exam.student_id','student_exam_subjects.subject_id as id','student_exam_subjects.status')
                                 ->get();
 
@@ -309,7 +307,6 @@ class AdminExamController extends Controller
                                     ->where('student_exam.semester','=',$semester)
                                     ->where('student_exam_subjects.registered','=','1')
                                     ->where('student_exam_subjects.is_repeat','=','0')
-                                    ->where('student_exam_subjects.status','=','1')
                                     ->groupBy('student_exam_subjects.student_exam_id')
                                     ->groupBy('student_exam.student_id')
                                     ->orderBy('student_exam.student_id')
@@ -351,7 +348,6 @@ class AdminExamController extends Controller
                                 ->whereIn('student_exam.student_id',$selectedStudentIds)
                                 ->where('student_exam_subjects.registered','=','1')
                                 ->where('student_exam_subjects.is_repeat','=','0')
-                                ->where('student_exam_subjects.status','=','1')
                                 ->select('student_exam.student_id','student_exam_subjects.subject_id as id','student_exam_subjects.status')
                                 ->get();
 
