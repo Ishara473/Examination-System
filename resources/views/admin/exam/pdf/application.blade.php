@@ -3,124 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        @page {
-            margin: 22px 30px;
-        }
+        @page { margin: 42px 60px 30px 60px; }
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 11px;
-            color: #111;
+            font-size: 13.33px;
+            line-height: 1.1;
+            color: #000;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .tar { text-align: right; }
+        table { width: 100%; border-collapse: collapse; }
         .tac { text-align: center; }
         .no-break { page-break-inside: avoid; }
-        .header-table td {
-            padding: 0;
-            vertical-align: middle;
-        }
-        .uni-title {
-            font-size: 13.5px;
-            line-height: 1.45;
-        }
+
+        .header-table td { padding: 0; vertical-align: top; }
+        .uni-title { font-size: 16px; line-height: 1.45; }
+        .uni-title .small { font-size: 14.67px; }
         .doc-title {
             text-align: center;
-            font-size: 12.5px;
+            font-size: 16px;
             font-weight: bold;
-            margin: 8px 0 6px 0;
+            margin: 4px 0 10px 0;
         }
-        .candidate-table td {
-            padding: 2px 0 4px 0;
-            font-size: 11px;
+        .candidate-table td { padding: 0 0 8px 0; vertical-align: top; }
+        .blue-divider { border-bottom: 3px solid #4f81bd; margin: 0 -4px 12px -4px; }
+
+        .section-heading { font-weight: bold; margin: 0 0 7px 0; }
+        .instructions-table { margin-bottom: 8px; }
+        .instructions-table td {
+            padding: 0 0 6px 0;
+            text-align: justify;
+            vertical-align: top;
+            line-height: 1.2;
         }
-        .blue-divider {
-            border-bottom: 2px solid #2b6cb0;
-            margin-bottom: 10px;
-        }
-        .section-heading {
-            font-size: 11px;
-            font-weight: bold;
-            margin: 0 0 4px 0;
-        }
-        .instructions-list {
-            margin: 0 0 10px 18px;
-            padding: 0;
-            line-height: 1.4;
-        }
-        .instructions-list li {
-            margin-bottom: 2px;
-        }
-        .bordered, .bordered th, .bordered td {
-            border: 1px solid #222;
-        }
+
+        .bordered th, .bordered td { border: 1px solid #000; }
         .courses-table th, .courses-table td {
-            padding: 4px 6px;
-            font-size: 10.5px;
+            padding: 0 6px;
+            height: 19.5px;
+            font-size: 12px;
             text-align: left;
+            vertical-align: middle;
         }
-        .courses-table th {
-            font-weight: bold;
-        }
-        .issue-table {
-            margin: 12px 0 10px 0;
-        }
-        .issue-table td {
-            padding: 2px 0;
-            vertical-align: bottom;
-        }
+        .courses-table th { background: #e9e9e9; padding: 3px 6px; }
+
+        .issue-table { margin: 12px 0 10px 0; }
+        .issue-table td { padding: 0; vertical-align: middle; }
+
         .dotted-line {
             display: inline-block;
-            border-bottom: 1px dotted #333;
-            height: 11px;
-            vertical-align: bottom;
+            border-bottom: 1px dotted #000;
+            height: 12px;
         }
         .attestation-box {
-            border: 1.5px solid #4a86c8;
-            border-radius: 16px;
-            padding: 10px 16px;
-            margin-top: 6px;
+            border: 1px solid #4f81bd;
+            border-radius: 24px;
+            padding: 12px 16px 20px 16px;
+            margin: 0 -10px;
         }
         .attestation-title {
             text-align: center;
             font-weight: bold;
-            font-size: 11.5px;
-            margin: 0 0 6px 0;
+            font-size: 14.67px;
+            margin-bottom: 14px;
         }
-        .attestation-line {
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
+        .attestation-line { margin-bottom: 18.5px; line-height: 1.3; }
+
         .attendance-title {
             text-align: center;
-            font-size: 13px;
+            font-size: 18.67px;
             font-weight: bold;
-            margin: 0 0 8px 0;
+            margin: 20px 0 14px 0;
         }
-        .attendance-meta td {
-            padding: 2px 0 6px 0;
-            font-size: 11px;
-        }
-        .attendance-note {
-            margin: 0 0 8px 0;
-            line-height: 1.35;
-            font-size: 10.5px;
-        }
-        .attendance-table th {
-            padding: 4px 4px;
-            font-size: 10px;
-            font-weight: bold;
-            text-align: center;
-            vertical-align: middle;
-        }
-        .attendance-table td {
-            padding: 3px 4px;
-            font-size: 10px;
-            height: 17px;
-        }
+        .attendance-meta td { padding: 0 0 10px 0; }
+        .attendance-note { margin-bottom: 10px; line-height: 1.3; }
+        .attendance-table th, .attendance-table td { font-size: 12px; padding: 0 8px; }
+        .attendance-table th { text-align: left; vertical-align: middle; padding: 3px 8px; height: 28px; background: #e9e9e9; }
+        .attendance-table td { height: 27.5px; }
     </style>
 </head>
 <body>
@@ -132,14 +90,14 @@
         {{-- Page 1: Examination Admission Card --}}
         <table class="header-table">
             <tr>
-                <td style="width: 78px;">
-                    <img src="{{public_path('images/logo.png')}}" style="height: 64px;">
+                <td style="width: 101px; padding-left: 21px;">
+                    <img src="{{public_path('images/logo.png')}}" style="height: 88px;">
                 </td>
-                <td class="uni-title" style="padding-left: 8px;">
+                <td class="uni-title">
                     RAJARATA UNIVERSITY OF SRI LANKA<br/>
                     FACULTY OF AGRICULTURE<br/>
-                    Bachelor of Science Honours in Agriculture Degree Programme<br/>
-                    @if($type=='P')Year {{$exam['year']}} @endif Semester {{$exam['semester']}} Examination &ndash; {{$exam['period']}}
+                    <span class="small">Bachelor of Science Honours in Agriculture Degree Programme</span><br/>
+                    <span class="small">@if($type=='P')Year {{$exam['year']}} @endif Semester {{$exam['semester']}} Examination &ndash; {{$exam['period']}}</span>
                 </td>
             </tr>
         </table>
@@ -148,33 +106,35 @@
 
         <table class="candidate-table">
             <tr>
-                <td>Name of Candidate: {{$student['full_name']}}</td>
-                <td class="tar">Index Number: {{$student['indexno']}}</td>
+                <td style="width: 70%; padding-right: 10px;">Name of Candidate: {{$student['full_name']}}</td>
+                <td style="width: 30%;">Index Number: {{$student['indexno']}}</td>
             </tr>
         </table>
         <div class="blue-divider"></div>
 
         <div class="section-heading">INSTRUCTIONS TO CANDIDATES</div>
-        <ol class="instructions-list">
-            <li>Report outside the examination hall at least 15 minutes before the commencement of each examination.</li>
-            <li>Present this admission card together with the Student Record Book or Student Identity Card to gain admission to the examination hall.</li>
-            <li>Do not bring unauthorized materials or electronic devices into the examination hall.</li>
-            <li>All signatures shall be made in blue or black ink.</li>
-            <li>Comply with the instructions of the Supervisor and Invigilators. Failure to comply may result in action in accordance with University examination regulations.</li>
-        </ol>
+        <table class="instructions-table">
+            <tr><td style="width: 18px;">1.</td><td>Report outside the examination hall at least 15 minutes before the commencement of each examination.</td></tr>
+            <tr><td>2.</td><td>Present this admission card together with the Student Record Book or Student Identity Card to gain admission to the examination hall.</td></tr>
+            <tr><td>3.</td><td>Do not bring unauthorized materials or electronic devices into the examination hall.</td></tr>
+            <tr><td>4.</td><td>All signatures shall be made in blue or black ink.</td></tr>
+            <tr><td>5.</td><td>Comply with the instructions of the Supervisor and Invigilators. Failure to comply may result in action in accordance with University examination regulations.</td></tr>
+        </table>
 
         <div class="section-heading">COURSES REGISTERED FOR EXAMINATION</div>
+        @php $rows = 0; @endphp
         <table class="bordered courses-table">
             <thead>
                 <tr>
-                    <th style="width: 16%;">Course Code</th>
-                    <th style="width: 66%;">Course Title</th>
-                    <th style="width: 18%;">Eligibility</th>
+                    <th style="width: 14%;">Course Code</th>
+                    <th style="width: 71%;">Course Title</th>
+                    <th style="width: 15%;">Eligibility</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($student['subjects'] as $key => $status)
                     @if(isset($subjects[$key]))
+                    @php $rows++; @endphp
                     <tr>
                         <td>{{$subjects[$key]['code']}}</td>
                         <td>{{$subjects[$key]['name']}}</td>
@@ -182,17 +142,26 @@
                     </tr>
                     @endif
                 @endforeach
+
+                {{-- Fill with blank rows so the table always has at least 12 --}}
+                @for($i = $rows; $i < 12; $i++)
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endfor
             </tbody>
         </table>
 
         <table class="issue-table">
             <tr>
-                <td style="width: 55%;">
-                    Date of Issue: <span class="dotted-line" style="width: 140px;"></span>
+                <td style="width: 66%;">
+                    Date of Issue: <span class="dotted-line" style="width: 130px;"></span>
                 </td>
-                <td class="tar" style="width: 45%;">
+                <td style="width: 34%;">
                     Assistant Registrar:
-                    <img src="{{public_path('images/ar_signature.png')}}" style="height: 28px; vertical-align: middle; margin-left: 6px;">
+                    <img src="{{public_path('images/ar_signature.png')}}" style="height: 32px; vertical-align: middle; margin-left: 12px;">
                 </td>
             </tr>
         </table>
@@ -201,25 +170,29 @@
             <div class="attestation-title">ATTESTATION</div>
             <div class="attestation-line">The candidate shall sign below in the presence of his or her mentor.</div>
             <div class="attestation-line">
-                Candidate&rsquo;s Full Name: <span class="dotted-line" style="width: 495px;"></span>
+                Candidate&rsquo;s Full Name: <span class="dotted-line" style="width: 475px;"></span>
             </div>
             <div class="attestation-line">
-                Candidate&rsquo;s Signature: <span class="dotted-line" style="width: 210px;"></span>
-                &nbsp;&nbsp;&nbsp;Date: <span class="dotted-line" style="width: 195px;"></span>
+                <table>
+                    <tr>
+                        <td style="width: 70%; padding: 0;">Candidate&rsquo;s Signature: <span class="dotted-line" style="width: 240px;"></span></td>
+                        <td style="padding: 0;">Date: <span class="dotted-line" style="width: 150px;"></span></td>
+                    </tr>
+                </table>
             </div>
             <div class="attestation-line">
                 I certify that the candidate whose signature appears above is personally known to me and has signed in my presence.
             </div>
             <div class="attestation-line">
-                Mentor&rsquo;s Name: <span class="dotted-line" style="width: 340px;"></span>
+                Mentor&rsquo;s Name: <span class="dotted-line" style="width: 390px;"></span>
             </div>
             <div class="attestation-line">
-                Designation: <span class="dotted-line" style="width: 355px;"></span>
+                Designation: <span class="dotted-line" style="width: 406px;"></span>
             </div>
-            <div class="attestation-line" style="margin-bottom: 2px;">
-                Mentor&rsquo;s Signature: <span class="dotted-line" style="width: 140px;"></span>
-                &nbsp;&nbsp;Date: <span class="dotted-line" style="width: 105px;"></span>
-                &nbsp;&nbsp;Official Seal:
+            <div class="attestation-line" style="margin-bottom: 0;">
+                Mentor&rsquo;s Signature: <span class="dotted-line" style="width: 150px;"></span>
+                &nbsp;&nbsp;Date: <span class="dotted-line" style="width: 90px;"></span>
+                &nbsp;Official Seal:
             </div>
         </div>
 
@@ -231,7 +204,7 @@
         <table class="attendance-meta">
             <tr>
                 <td>Index Number: {{$student['indexno']}}</td>
-                <td class="tar">@if($type=='P')Year: {{$exam['year']}} @endif Semester: {{$exam['semester']}} Examination &ndash; {{$exam['period']}}</td>
+                <td style="text-align: right;">@if($type=='P')Year: {{$exam['year']}} @endif Semester: {{$exam['semester']}} Examination &ndash; {{$exam['period']}}</td>
             </tr>
         </table>
 
@@ -242,8 +215,8 @@
         <table class="bordered attendance-table">
             <thead>
                 <tr>
-                    <th style="width: 6%;">No.</th>
-                    <th style="width: 12%;">Date</th>
+                    <th style="width: 5%;">No.</th>
+                    <th style="width: 13%;">Date</th>
                     <th style="width: 12%;">Course<br/>Code</th>
                     <th style="width: 40%;">Course Title</th>
                     <th style="width: 15%;">Candidate&rsquo;s<br/>Signature</th>
@@ -253,7 +226,7 @@
             <tbody>
                 @for($i = 1; $i < 30; $i++)
                     <tr>
-                        <td class="tac">{{$i}}</td>
+                        <td>{{$i}}</td>
                         <td></td>
                         <td></td>
                         <td></td>
